@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Visor 360°</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<script src="https://cdn.jsdelivr.net/npm/pannellum/build/pannellum.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pannellum/build/pannellum.css"/>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial;
+  background: black;
+  color: white;
+}
+
+#viewer {
+  width: 100%;
+  height: 100vh;
+}
+
+#upload {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 10;
+}
+</style>
+</head>
+<body>
+
+<input type="file" id="upload" accept="image/*">
+
+<div id="viewer"></div>
+
+<script>
+document.getElementById("upload").addEventListener("change", function(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+
+    const url = URL.createObjectURL(file);
+
+    pannellum.viewer('viewer', {
+        type: "equirectangular",
+        panorama: url,
+        autoLoad: true,
+        showControls: true
+    });
+});
+</script>
+
+</body>
+</html>
